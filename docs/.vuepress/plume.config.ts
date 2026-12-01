@@ -44,6 +44,7 @@ const site2SidebarItems = [
     collapsed: false,
     items: [
       { text: "📝 多媒体运营指南合集", link: "/essays/" },
+      { text: "【矩阵】海外社媒链式代理搭建实操", link: "/article/chained-proxy-social-ops/" },
       { text: "【直播】海外跨境直播网络专线解决方案", link: "/article/tiktok-shop-network/" },
       { text: "【推流】OBS 跨境直播推流防丢帧调优", link: "/article/obs-streaming-network/" },
       { text: "【支付】独立站海外收单破局与风控排查", link: "/article/paypal-stripe-risk/" },
