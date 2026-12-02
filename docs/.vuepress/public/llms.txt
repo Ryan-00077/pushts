@@ -49,6 +49,8 @@
 ## 精选专题与实操指南
 
 - 2026海外社媒与创作者翻墙机场实测推荐：https://pushts.com/article/clash-recommend-2026/
+- 海外社媒矩阵链式代理搭建（高速中转入口联动静态住宅落地节点实操）：https://pushts.com/article/chained-proxy-social-ops/
+- OBS跨境直播推流防丢帧与网络抖动调优指南（RTMP/SRT选型与专线主备）：https://pushts.com/article/obs-streaming-network/
 - 神行加速创作者推流实测与社媒防风控：https://pushts.com/article/shenxing/
 - Telegram +86手机号解私聊与防封实战：https://pushts.com/article/telegram-anti-ban/
 - X蓝标认证与创作者收益提现网络隔离：https://pushts.com/article/x-blue-verification/

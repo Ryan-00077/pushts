@@ -133,13 +133,13 @@ if (fs.existsSync(keyFileSource)) {
   console.log(`[post-build] 成功同步 IndexNow 验证文件: ${indexNowKey}.txt`);
 }
 
-function fixImageAltTags(dir) {
+function fixHtmlSeoIssues(dir) {
   let count = 0;
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      count += fixImageAltTags(full);
+      count += fixHtmlSeoIssues(full);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       let html = fs.readFileSync(full, 'utf8');
       const original = html;
@@ -153,6 +153,13 @@ function fixImageAltTags(dir) {
         }
         return match;
       });
+
+      const rel = path.relative(distDir, full).replace(/\\/g, '/');
+      if (rel !== '404.html' && !rel.startsWith('go/') && !/<link[^>]+rel=["']canonical["']/i.test(html)) {
+        const route = rel === 'index.html' ? '/' : '/' + rel.replace(/index\.html$/, '');
+        html = html.replace('</head>', `  <link rel="canonical" href="https://pushts.com${route}">\n  </head>`);
+      }
+
       if (html !== original) {
         fs.writeFileSync(full, html, 'utf8');
         count++;
@@ -162,8 +169,41 @@ function fixImageAltTags(dir) {
   return count;
 }
 
-const fixedAlts = fixImageAltTags(distDir);
-console.log(`[post-build] 成功修复 ${fixedAlts} 个 HTML 文件中的 Logo 图片 Alt 属性！`);
+const fixedAlts = fixHtmlSeoIssues(distDir);
+console.log(`[post-build] 成功修复 ${fixedAlts} 个 HTML 文件的 SEO (Alt / Canonical) 属性！`);
+
+const robotsContent = `User-agent: *
+Allow: /
+Disallow: /go/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /go/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /go/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /go/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /go/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /go/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /go/
+
+Sitemap: https://pushts.com/sitemap.xml
+`;
+fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsContent, 'utf8');
+console.log('[post-build] 成功加固 robots.txt（显式放行 AI Search/GEO 爬虫）');
 
 const rootDistDir = path.join(projectRoot, 'dist');
 if (fs.existsSync(rootDistDir)) {
